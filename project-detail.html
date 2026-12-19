@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Project — Mohammed Shaad Kadri</title>
+<meta name="claude:search" content="A case-study page from a designer portfolio, showing a client project with brief, results, image gallery, videos and a tabbed set of deliverables such as ads, brochures and presentations, with motion effects.">
+<meta name="description" content="Case study by Mohammed Shaad Kadri — Creative Designer, Video Editor & Content Strategist."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23111%27/%3E%3Ctext x=%2714%27 y=%2746%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2738%27 fill=%27%23fff%27%3ES%3C/text%3E%3Ccircle cx=%2749%27 cy=%2744%27 r=%275%27 fill=%27%235E60FF%27/%3E%3C/svg%3E">
+<style>
+  :root{
+    --indigo:#5E60FF;
+    --teal:#00D4B8;
+    --bg:#F8F8F8;
+    --ink:#111111;
+  }
+  html{scroll-behavior:smooth;}
+  body{ font-family:'Inter',sans-serif; cursor:none; }
+  @media (pointer:coarse){ body{ cursor:auto; } #cursor-dot,#cursor-ring{ display:none; } }
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.001ms !important; transition-duration:.001ms !important;} }
+  .font-display{ font-family:'Space Grotesk', sans-serif; font-weight:700 !important; }
+  .gradient-text{
+    background-image:linear-gradient(90deg, var(--indigo), var(--teal));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .gradient-bg{
+    background:
+      radial-gradient(circle at 15% 20%, rgba(94,96,255,0.55), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(0,212,184,0.45), transparent 45%),
+      linear-gradient(160deg, #0a0a12 0%, #12102b 45%, #071f2c 100%);
+  }
+  .noise{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+    opacity:0.06; mix-blend-mode:overlay; pointer-events:none;
+  }
+  .reveal{ opacity:0; transform:translateY(30px); transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1), filter .8s ease; filter:blur(8px); }
+  .reveal.in{ opacity:1; transform:translateY(0) translateX(0) scale(1); filter:blur(0); }
+  .reveal-scale{ opacity:0; transform:scale(.94); transition:opacity .6s ease, transform .6s ease; }
+  .reveal-scale.in{ opacity:1; transform:scale(1); }
+
+  #cursor-dot{ position:fixed; top:0; left:0; width:8px; height:8px; border-radius:9999px; background:#fff; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); mix-blend-mode:difference; }
+  #cursor-ring{ position:fixed; top:0; left:0; width:40px; height:40px; border-radius:9999px; background:#fff; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); mix-blend-mode:difference; transition:width .25s cubic-bezier(.16,1,.3,1), height .25s cubic-bezier(.16,1,.3,1), opacity .25s; opacity:0.9; }
+  #cursor-ring.hovered{ width:70px; height:70px; }
+
+  header.scrolled{ background:rgba(248,248,248,0.8); backdrop-filter:blur(14px); box-shadow:0 1px 0 rgba(0,0,0,0.06); }
+  .lucide{ display:inline-block; }
+
+  /* Uniform, aligned gallery grid — every tile is the same aspect ratio */
+  #galleryGrid{ display:grid; grid-template-columns:repeat(1,minmax(0,1fr)); gap:1.25rem; }
+  @media (min-width:640px){ #galleryGrid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (min-width:1024px){ #galleryGrid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .gallery-tile{ aspect-ratio:4/3; }
+
+  /* Uniform video grid */
+  #videoGrid{ display:grid; grid-template-columns:repeat(1,minmax(0,1fr)); gap:1.25rem; }
+  @media (min-width:640px){ #videoGrid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; } }
+  @media (min-width:1024px){ #videoGrid{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.5rem; } }
+  .video-tile{ aspect-ratio:9/16; }
+
+  /* Video play button */
+  .play-btn{ transition: transform .3s cubic-bezier(.16,1,.3,1), background .3s ease; }
+  .video-tile:hover .play-btn{ transform: scale(1.1); }
+
+  /* Lightbox */
+  #lightbox{ position:fixed; inset:0; z-index:9997; background:rgba(8,8,12,0.92); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:2rem; }
+  #lightbox.open{ display:flex; }
+  #lightbox img, #lightbox video{ max-width:min(1100px,92vw); max-height:78vh; border-radius:14px; box-shadow:0 30px 80px rgba(0,0,0,0.5); }
+
+  /* Hide scrollbar on the "More Projects" slider track */
+  #moreProjectsTrack{ -ms-overflow-style:none; }
+  #moreProjectsTrack::-webkit-scrollbar{ display:none; }
+</style>
+<link rel="stylesheet" href="assets/css/premium.css">
+<script>document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"){t.style.visibility="hidden";}},true);</script>
+</head>
+<body class="pm bg-[#F8F8F8] text-[#111111] antialiased">
+
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<div id="lightbox"><div id="lightboxInner"></div></div>
+
+<main class="min-h-screen bg-[#F8F8F8] text-[#111111] overflow-x-hidden">
+
+<header id="siteHeader" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-transparent">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
+    <a class="font-display font-semibold text-xl tracking-tight" href="index.html">Shaad<span class="text-[#5E60FF]">.</span></a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-700">
+      <a class="hover:text-black transition" href="index.html">Home</a>
+      <a class="hover:text-black transition text-black" href="index.html#work">Portfolio</a>
+      <a class="hover:text-black transition" href="index.html#experience">About</a>
+      <a class="hover:text-black transition" href="index.html#services">Services</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a class="hidden md:block" href="#contact">
+        <button class="js-hover inline-flex items-center justify-center gap-2 whitespace-nowrap shadow py-2 rounded-full bg-black text-white hover:bg-[#5E60FF] transition-colors h-10 px-5 text-sm font-medium">
+          Let's talk
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide ml-1"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+        </button>
+      </a>
+      <button id="navToggle" class="js-hover md:hidden h-10 w-10 rounded-full bg-black text-white flex items-center justify-center" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="hidden md:hidden flex-col gap-1 bg-[#F8F8F8] border-t border-black/5 px-6 py-4 text-sm font-medium">
+    <a class="block py-2" href="index.html">Home</a>
+    <a class="block py-2" href="index.html#work">Portfolio</a>
+    <a class="block py-2" href="index.html#experience">About</a>
+    <a class="block py-2" href="index.html#services">Services</a>
+    <a class="block py-2" href="#contact">Let's talk</a>
+  </nav>
+</header>
+
+<!-- PREMIUM CASE STUDY -->
+<section class="pm-hero">
+  <div class="pm-wrap">
+    <div class="pm-crumbs">
+      <a href="index.html#work" class="pm-back js-hover"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>All work</a>
+      <span class="pm-crumb-sep"></span>
+      <span id="pmIndex"></span>
+    </div>
+    <div id="heroTags" class="pm-tags"></div>
+    <h1 id="heroTitle" class="pm-title"></h1>
+    <div class="pm-hero-row">
+      <p id="heroSummary" class="pm-summary"></p>
+      <button type="button" class="pm-scroll js-hover">Scroll to explore<span></span></button>
+    </div>
+    <dl id="heroMeta" class="pm-meta"></dl>
+  </div>
+  <div class="pm-hero-media"><div id="heroImageWrap" class="pm-hero-frame"></div></div>
+</section>
+
+<div class="pm-marquee" aria-hidden="true"><div class="pm-marquee-track" id="pmMarquee"></div></div>
+
+<!-- BRIEF -->
+<section id="pmBrief" class="pm-sec" data-chapter="The Brief">
+  <div class="pm-wrap pm-grid">
+    <div class="pm-label"><span class="pm-num">01</span><span>The Brief</span></div>
+    <div>
+      <p id="overviewText" class="pm-lead reveal"></p>
+      <div id="resultStats" class="pm-stats reveal"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallerySection" class="pm-sec" data-chapter="Selected Work">
+  <div class="pm-wrap">
+    <div class="pm-head">
+      <div class="pm-label"><span class="pm-num">02</span><span>Selected Work</span></div>
+      <h2 class="pm-h2 words reveal">Visuals from <em>the project.</em></h2>
+      <p class="pm-hint">Click any piece to view it full size</p>
+    </div>
+    <div id="galleryGrid" class="pm-gallery"></div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="videoSection" class="pm-sec pm-dark2" data-chapter="Motion">
+  <div class="pm-wrap">
+    <div class="pm-head">
+      <div class="pm-label"><span class="pm-num">03</span><span>Motion</span></div>
+      <h2 class="pm-h2 words reveal" id="videoHeading">Watch the edits.</h2>
+      <p class="pm-hint">Hover to preview, click to play with sound</p>
+    </div>
+    <div id="videoGrid" class="pm-videos"></div>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section id="deliverablesSection" class="pm-sec hidden" data-chapter="Full Set">
+  <div class="pm-wrap">
+    <div class="pm-head">
+      <div class="pm-label"><span class="pm-num">04</span><span>The Full Set</span></div>
+      <h2 class="pm-h2 words reveal">Everything shipped <em>for this brand.</em></h2>
+      <p class="pm-hint">Images open full size, PDFs open the document, videos play</p>
+    </div>
+    <div id="deliverableTabs" class="pm-tabs"></div>
+    <div id="deliverableGrid" class="pm-masonry"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="pm-quote">
+  <div class="pm-wrap">
+    <blockquote id="testimonialQuote" class="reveal"></blockquote>
+    <div class="pm-who"><div><div id="testimonialName"></div><div id="testimonialRole"></div></div></div>
+  </div>
+</section>
+
+<!-- MORE PROJECTS (slider) -->
+<section class="pm-more py-20 md:py-28 border-b border-black/5 overflow-hidden">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+    <div class="flex items-end justify-between gap-6 mb-8">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-neutral-500 font-semibold mb-3">More Projects</p>
+        <div class="font-display font-semibold text-[clamp(1.75rem,4vw,3rem)] tracking-tight">Keep exploring the work.</div>
+      </div>
+      <div class="hidden sm:flex gap-3 shrink-0">
+        <button id="moreProjectsPrev" class="js-hover h-12 w-12 rounded-full border border-black/15 hover:border-black flex items-center justify-center transition-colors" aria-label="Previous project">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide"><path d="M15 18l-6-6 6-6"></path></svg>
+        </button>
+        <button id="moreProjectsNext" class="js-hover h-12 w-12 rounded-full bg-black text-white hover:bg-[#5E60FF] flex items-center justify-center transition-colors" aria-label="Next project">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide"><path d="M9 18l6-6-6-6"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="moreProjectsTrack" class="max-w-[1400px] mx-auto flex gap-5 overflow-x-auto px-6 md:px-10 pb-4 snap-x snap-mandatory scroll-smooth" style="scrollbar-width:none;"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 md:py-32 relative overflow-hidden">
+  <div class="absolute inset-0 gradient-bg"></div>
+  <div class="absolute inset-0 noise"></div>
+  <div class="relative max-w-[1400px] mx-auto px-6 md:px-10 text-white">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-6">
+        <p class="text-xs uppercase tracking-[0.25em] font-semibold opacity-80 mb-6">Contact</p>
+        <div class="reveal"><h2 class="font-display font-semibold text-[clamp(2.5rem,6vw,6rem)] leading-[0.95] tracking-[-0.03em]">Have a project like this <em class="not-italic underline decoration-2 underline-offset-8 decoration-white/50">in mind</em>?</h2></div>
+        <p class="mt-8 font-display text-2xl md:text-3xl font-medium leading-tight opacity-90">Let's create something amazing.</p>
+        <div class="mt-10 space-y-3 text-sm text-white/80">
+          <p><span class="opacity-60">Email —</span> hello@shaadkadri.com</p>
+          <p><span class="opacity-60">Response —</span> within 24 hours</p>
+          <p><span class="opacity-60">Booking —</span> Currently taking projects for Q3–Q4 2026</p>
+        </div>
+      </div>
+      <div class="lg:col-span-6">
+        <form id="contactForm" class="bg-white/10 backdrop-blur-md rounded-3xl p-6 md:p-8 border border-white/20">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label class="text-xs uppercase tracking-widest text-white/70 font-semibold">Name</label>
+              <input class="flex w-full border px-3 py-1 text-base shadow-sm transition-colors mt-2 bg-white/10 border-white/20 text-white placeholder:text-white/40 focus-visible:ring-1 focus-visible:ring-white focus-visible:outline-none h-12 rounded-xl" required placeholder="Your name"/></div>
+            <div><label class="text-xs uppercase tracking-widest text-white/70 font-semibold">Email</label>
+              <input type="email" class="flex w-full border px-3 py-1 text-base shadow-sm transition-colors mt-2 bg-white/10 border-white/20 text-white placeholder:text-white/40 focus-visible:ring-1 focus-visible:ring-white focus-visible:outline-none h-12 rounded-xl" required placeholder="you@company.com"/></div>
+            <div><label class="text-xs uppercase tracking-widest text-white/70 font-semibold">Project Type</label>
+              <input class="flex w-full border px-3 py-1 text-base shadow-sm transition-colors mt-2 bg-white/10 border-white/20 text-white placeholder:text-white/40 focus-visible:ring-1 focus-visible:ring-white focus-visible:outline-none h-12 rounded-xl" placeholder="Brand, Website, Video..."/></div>
+            <div><label class="text-xs uppercase tracking-widest text-white/70 font-semibold">Budget</label>
+              <input class="flex w-full border px-3 py-1 text-base shadow-sm transition-colors mt-2 bg-white/10 border-white/20 text-white placeholder:text-white/40 focus-visible:ring-1 focus-visible:ring-white focus-visible:outline-none h-12 rounded-xl" placeholder="USD range (optional)"/></div>
+          </div>
+          <div class="mt-4"><label class="text-xs uppercase tracking-widest text-white/70 font-semibold">Tell me about the project</label>
+            <textarea class="flex min-h-[60px] w-full border px-3 py-2 text-base shadow-sm mt-2 bg-white/10 border-white/20 text-white placeholder:text-white/40 focus-visible:ring-1 focus-visible:ring-white focus-visible:outline-none rounded-xl" required placeholder="Goals, timeline, references..." rows="5"></textarea></div>
+          <button type="submit" class="js-hover mt-6 w-full h-14 rounded-full bg-white text-black hover:bg-black hover:text-white transition-colors font-medium text-base inline-flex items-center justify-center gap-2">Send message
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-black text-white">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-sm text-white/50">
+    <p>© 2026 Mohammed Shaad Kadri. All rights reserved.</p>
+    <p>Creative Designer · Content Strategist · Video Editor · AI Workflow Specialist</p>
+  </div>
+</footer>
+
+<div id="toast" class="fixed bottom-7 left-1/2 -translate-x-1/2 bg-black text-white text-sm px-6 py-3 rounded-full opacity-0 pointer-events-none transition-opacity duration-300 z-50">Opening your email app — if nothing opens, write to hello@shaadkadri.com</div>
+
+<script>
+/* =========================================================================
+   PROJECT DATA
+   One entry per card on the homepage. "slug" must match the ?project= value
+   used in the link from index.html, e.g.
+   <a href="project-detail.html?project=medica-stem-cells">
+
+   - gallery: exactly 6 images, all shown in a uniform 3-column grid.
+   - videos: exactly 4 clips, shown in a uniform 2-column grid.
+   Replace the Unsplash URLs and video src values with your real client
+   assets — keep 6 images and 4 videos per project so every page stays
+   perfectly aligned.
+
+   12 projects total: the 8 original + medica-iv-drip, health-and-beauty,
+   cea-architects, alertline-security.
+   ========================================================================= */
+const PROJECTS = {
+  "medica-stem-cells": {
+    cat:"Healthcare", tag:"Brand + Campaign", title:"Medica Stem Cells",
+    from:"#5E60FF", to:"#00D4B8",
+    summary:"A full rebrand and patient-acquisition campaign for a regenerative medicine clinic — built to earn trust in a category where trust is everything.",
+    meta:[["Client","Medica Stem Cells"],["Industry","Healthcare"],["Location","Ireland"],["Scope","Brand, Web, Social, Video"],["Timeline","6 weeks"],["Year","2024"]],
+    heroImage:"assets/medica-stem-cells/hero.jpg",
+    overview:"Medica came to me with strong clinical results and a brand that undersold them. I rebuilt their visual identity around clarity and calm — clean typography, a restrained clinical palette, and photography that felt human rather than stock. The campaign rolled out across their website, patient education content, ads, print collateral and social channels.",
+    stats:[["3x","Patient inquiries"],["6","Weeks to launch"],["45+","Deliverables shipped"]],
+    gallery:[
+      "assets/medica-stem-cells/ads/ad-1.jpg",
+      "assets/medica-stem-cells/graphics/graphic-11.jpg",
+      "assets/medica-stem-cells/ads/ad-6.jpg",
+      "assets/medica-stem-cells/graphics/graphic-12.jpg",
+      "assets/medica-stem-cells/ads/ad-11.jpg",
+      "assets/medica-stem-cells/graphics/graphic-2.jpg"
+    ],
+    videos:[
+      {label:"Your MRI Doesn't Tell the Whole Story", poster:"assets/medica-stem-cells/posters/video-9.jpg", src:"assets/medica-stem-cells/videos/video-9.mp4"},
+      {label:"Knee Pain? Less Guesswork", poster:"assets/medica-stem-cells/posters/video-10.jpg", src:"assets/medica-stem-cells/videos/video-10.mp4"},
+      {label:"Life Is Bigger Than Joint Pain", poster:"assets/medica-stem-cells/posters/video-11.jpg", src:"assets/medica-stem-cells/videos/video-11.mp4"},
+      {label:"3 Knee Symptoms Worth Discussing", poster:"assets/medica-stem-cells/posters/video-12.jpg", src:"assets/medica-stem-cells/videos/video-12.mp4"},
+      {label:"Patient Testimonial", poster:"assets/medica-stem-cells/posters/video-1.jpg", src:"assets/medica-stem-cells/videos/video-1.mp4"},
+      {label:"Torn Ligament Myth", poster:"assets/medica-stem-cells/posters/video-2.jpg", src:"assets/medica-stem-cells/videos/video-2.mp4"},
+      {label:"Knee Osteoarthritis Explained", poster:"assets/medica-stem-cells/posters/video-4.jpg", src:"assets/medica-stem-cells/videos/video-4.mp4"},
+      {label:"Where PRP Comes From", poster:"assets/medica-stem-cells/posters/video-6.jpg", src:"assets/medica-stem-cells/videos/video-6.mp4"}
+    ],
+    testimonial:{quote:"Shaad understood our science better than most agencies. Our patient inquiries tripled within a quarter.", name:"Dr. Aoife Byrne", role:"Founder, Medica Stem Cells"},
+    next:"walsh-partners",
+    /* ---- Full deliverable set, shown as tabbed categories on this page ---- */
+    categories:[
+      {key:"ads", label:"Ads", items:[
+        {kind:"image", src:"assets/medica-stem-cells/ads/ad-1.jpg", label:"Considering Knee Surgery?"},
+        {kind:"image", src:"assets/medica-stem-cells/ads/ad-2.jpg", label:"Lead Gen — Concept 2"},
+        {kind:"image", src:"assets/medica-stem-cells/ads/ad-3.jpg", label:"Lead Gen — Concept 4"},
+        {kind:"image", src:"assets/medica-stem-cells/ads/ad-4.jpg", label:"Lead Gen Carousel — Slide 1"},
+        {kind:"image", src:"assets/medica-stem-cells/ads/ad-5.jpg", label:"Recurring Knee Pain"},
+        {kind:"image", src:"assets/medica-stem-cells/ads/ad-6.jpg", label:"Regenerative Treatments for Knee Pain"},
+        {kind:"image", src:"assets/medica-stem-cells/ads/ad-7.jpg", label:"Experiencing Pain in Your Hip"},
+        {kind:"image", src:"assets/medica-stem-cells/ads/ad-8.jpg", label:"Hip Pain, Solved"},
+        {kind:"image", src:"assets/medica-stem-cells/ads/ad-9.jpg", label:"Sciatica Awareness"},
+        {kind:"image", src:"assets/medica-stem-cells/ads/ad-10.jpg", label:"Patient Journey Carousel"},
+        {kind:"image", src:"assets/medica-stem-cells/ads/ad-11.jpg", label:"Shoulder Pain That Won't Go Away"},
+        {kind:"image", src:"assets/medica-stem-cells/ads/ad-12.jpg", label:"Struggling to Put Your Socks On?"}
+      ]},
+      {key:"graphics", label:"Graphics", items:[
+        {kind:"image", src:"assets/medica-stem-cells/graphics/graphic-1.jpg", label:"Arthritis and Employment"},
+        {kind:"image", src:"assets/medica-stem-cells/graphics/graphic-2.jpg", label:"Hip Osteoarthritis Unpacked"},
+        {kind:"image", src:"assets/medica-stem-cells/graphics/graphic-3.jpg", label:"Managing Knee Pain Yourself"},
+        {kind:"image", src:"assets/medica-stem-cells/graphics/graphic-4.jpg", label:"Joint Conditions Stem Cells Can Treat"},
+        {kind:"image", src:"assets/medica-stem-cells/graphics/graphic-5.jpg", label:"MSK Conditions — A Far Bigger Issue"},
+        {kind:"image", src:"assets/medica-stem-cells/graphics/graphic-7.jpg", label:"Psoriatic Arthritis — Risk Factors"},
+        {kind:"image", src:"assets/medica-stem-cells/graphics/graphic-8.jpg", label:"Rotator Cuff Pain — A Candidate?"},
+        {kind:"image", src:"assets/medica-stem-cells/graphics/graphic-9.jpg", label:"Thumb Osteoarthritis Demystified"},
+        {kind:"image", src:"assets/medica-stem-cells/graphics/graphic-10.jpg", label:"Why Choose PRP Therapy"},
+        {kind:"image", src:"assets/medica-stem-cells/graphics/graphic-11.jpg", label:"Why Patients Choose Stem Cell Therapy"},
+        {kind:"image", src:"assets/medica-stem-cells/graphics/graphic-12.jpg", label:"15% of the Irish Population Affected by Arthritis"}
+      ]},
+      {key:"flyers", label:"Flyers", items:[
+        {kind:"image", src:"assets/medica-stem-cells/flyers/flyer-1.jpg", label:"Wellness Package Story — Ahmedabad"},
+        {kind:"image", src:"assets/medica-stem-cells/flyers/flyer-2.jpg", label:"Ralph Rogers Flyer"},
+        {kind:"pdf", cover:"assets/medica-stem-cells/flyers/flyer-3_cover.jpg", pdf:"assets/medica-stem-cells/flyers/flyer-3.pdf", label:"IV Drip Flyer"},
+        {kind:"pdf", cover:"assets/medica-stem-cells/flyers/flyer-4_cover.jpg", pdf:"assets/medica-stem-cells/flyers/flyer-4.pdf", label:"Proper Order — Goldic (English)"},
+        {kind:"pdf", cover:"assets/medica-stem-cells/flyers/flyer-5_cover.jpg", pdf:"assets/medica-stem-cells/flyers/flyer-5.pdf", label:"Proposed Treatment Plan Handout (Irish)"},
+        {kind:"pdf", cover:"assets/medica-stem-cells/flyers/flyer-6_cover.jpg", pdf:"assets/medica-stem-cells/flyers/flyer-6.pdf", label:"Two Joint Treatments Price List"},
+        {kind:"pdf", cover:"assets/medica-stem-cells/flyers/flyer-7_cover.jpg", pdf:"assets/medica-stem-cells/flyers/flyer-7.pdf", label:"Newspaper Flyer — Ireland"}
+      ]},
+      {key:"brochures", label:"Brochures", items:[
+        {kind:"pdf", cover:"assets/medica-stem-cells/brochures/brochure-1_cover.jpg", pdf:"assets/medica-stem-cells/brochures/brochure-1.pdf", label:"Diet & Nutrition Guide"},
+        {kind:"pdf", cover:"assets/medica-stem-cells/brochures/brochure-2_cover.jpg", pdf:"assets/medica-stem-cells/brochures/brochure-2.pdf", label:"A5 Flyer — Landscape (MSC + H&B)"},
+        {kind:"pdf", cover:"assets/medica-stem-cells/brochures/brochure-3_cover.jpg", pdf:"assets/medica-stem-cells/brochures/brochure-3.pdf", label:"A5 Flyer — Portrait (H&B logo)"},
+        {kind:"pdf", cover:"assets/medica-stem-cells/brochures/brochure-4_cover.jpg", pdf:"assets/medica-stem-cells/brochures/brochure-4.pdf", label:"Payment Plan Form Guide"},
+        {kind:"pdf", cover:"assets/medica-stem-cells/brochures/brochure-5_cover.jpg", pdf:"assets/medica-stem-cells/brochures/brochure-5.pdf", label:"Arthrosamid Injection Brochure"},
+        {kind:"pdf", cover:"assets/medica-stem-cells/brochures/brochure-6_cover.jpg", pdf:"assets/medica-stem-cells/brochures/brochure-6.pdf", label:"Editable PDF Forms"},
+        {kind:"pdf", cover:"assets/medica-stem-cells/brochures/brochure-7_cover.jpg", pdf:"assets/medica-stem-cells/brochures/brochure-7.pdf", label:"Back Pain Brochure (Poland edition)"},
+        {kind:"pdf", cover:"assets/medica-stem-cells/brochures/brochure-8_cover.jpg", pdf:"assets/medica-stem-cells/brochures/brochure-8.pdf", label:"MPM Aftercare & Rehab Diary"}
+      ]},
+      {key:"presentations", label:"Presentations", items:[
+        {kind:"pdf", cover:"assets/medica-stem-cells/presentations/presentation-1_cover.jpg", pdf:"assets/medica-stem-cells/presentations/presentation-1.pdf", label:"Medica Stem Cells — Full Clinic Brochure"},
+        {kind:"pdf", cover:"assets/medica-stem-cells/presentations/presentation-2_cover.jpg", pdf:"assets/medica-stem-cells/presentations/presentation-2.pdf", label:"Dr. Piyush — Clinical Presentation"},
+        {kind:"pdf", cover:"assets/medica-stem-cells/presentations/presentation-3_cover.jpg", pdf:"assets/medica-stem-cells/presentations/presentation-3.pdf", label:"EMCYTE & Medica Stem Cells Overview"}
+      ]},
+      {key:"certificate", label:"Certificate", items:[
+        {kind:"pdf", cover:"assets/medica-stem-cells/certificate/certificate-1_cover.jpg", pdf:"assets/medica-stem-cells/certificate/certificate-1.pdf", label:"Certificate of Completion"}
+      ]},
+      {key:"stationery", label:"Stationery", items:[
+        {kind:"pdf", cover:"assets/medica-stem-cells/stationery/stationery-1_cover.jpg", pdf:"assets/medica-stem-cells/stationery/stationery-1.pdf", label:"Clinic Standee — Pain Management"}
+      ]},
+      {key:"videos", label:"Videos", items:[
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-9.jpg", src:"assets/medica-stem-cells/videos/video-9.mp4", label:"Your MRI Doesn't Tell the Whole Story"},
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-10.jpg", src:"assets/medica-stem-cells/videos/video-10.mp4", label:"Knee Pain? Less Guesswork"},
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-11.jpg", src:"assets/medica-stem-cells/videos/video-11.mp4", label:"Life Is Bigger Than Joint Pain"},
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-12.jpg", src:"assets/medica-stem-cells/videos/video-12.mp4", label:"3 Knee Symptoms Worth Discussing"},
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-13.jpg", src:"assets/medica-stem-cells/videos/video-13.mp4", label:"Joint Pain: Myth vs Fact"},
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-14.jpg", src:"assets/medica-stem-cells/videos/video-14.mp4", label:"It's the Little Things"},
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-15.jpg", src:"assets/medica-stem-cells/videos/video-15.mp4", label:"Thinking About Knee Surgery?"},
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-1.jpg", src:"assets/medica-stem-cells/videos/video-1.mp4", label:"Patient Testimonial — Peter McHugh"},
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-2.jpg", src:"assets/medica-stem-cells/videos/video-2.mp4", label:"Reel — Torn Ligament Myth"},
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-3.jpg", src:"assets/medica-stem-cells/videos/video-3.mp4", label:"Client Reel — James"},
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-4.jpg", src:"assets/medica-stem-cells/videos/video-4.mp4", label:"Knee Osteoarthritis Explained"},
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-5.jpg", src:"assets/medica-stem-cells/videos/video-5.mp4", label:"Knee Pain on the Stairs"},
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-6.jpg", src:"assets/medica-stem-cells/videos/video-6.mp4", label:"Where Does PRP Come From?"},
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-7.jpg", src:"assets/medica-stem-cells/videos/video-7.mp4", label:"Brand Logo Reveal"},
+        {kind:"video", poster:"assets/medica-stem-cells/posters/video-8.jpg", src:"assets/medica-stem-cells/videos/video-8.mp4", label:"Who Benefits From PRP Therapy?"}
+      ]}
+    ]
+  },
+  "walsh-partners": {
+    cat:"Legal", tag:"Brand + Social + Video", title:"Walsh & Partners",
+    from:"#111111", to:"#5E60FF",
+    summary:"A ground-up identity and website for a boutique law firm — repositioned from 'another local practice' to the sharpest name in the room.",
+    meta:[["Client","Walsh & Partners"],["Industry","Legal"],["Location","Cork, Ireland"],["Scope","Social, Video, Print"],["Timeline","5 weeks"],["Year","2024"]],
+    heroImage:"assets/walsh-partners/hero.jpg",
+    overview:"Walsh & Partners needed to look like the firm they actually were: sharp, precise, and unafraid. I rewrote their positioning alongside the visual redesign — a confident wordmark, a disciplined type system, and a website structured around the questions clients actually ask before they call.",
+    stats:[["+41%","Consultation requests"],["5","Weeks to launch"],["1","Unified brand system"]],
+    gallery:[
+      "assets/walsh-partners/img/img-21.jpg",
+      "assets/walsh-partners/img/img-12.jpg",
+      "assets/walsh-partners/img/img-19.jpg",
+      "assets/walsh-partners/img/img-3.jpg",
+      "assets/walsh-partners/img/img-22.jpg",
+      "assets/walsh-partners/img/img-10.jpg"
+    ],
+    videos:[
+      {label:"A Respected Law Firm in Cork and Midleton", poster:"assets/walsh-partners/posters/video-9.jpg", src:"assets/walsh-partners/videos/video-9.mp4"},
+      {label:"We Set the Wrongs Right, One Case at a Time", poster:"assets/walsh-partners/posters/video-10.jpg", src:"assets/walsh-partners/videos/video-10.mp4"},
+      {label:"Personal Injury Solicitors, Cork & Midleton", poster:"assets/walsh-partners/posters/video-7.jpg", src:"assets/walsh-partners/videos/video-7.mp4"},
+      {label:"Client Testimonial: Angela", poster:"assets/walsh-partners/posters/video-4.jpg", src:"assets/walsh-partners/videos/video-4.mp4"}
+    ],
+    categories:[
+      {key:"social", label:"Social Posts", items:[
+        {kind:"image", src:"assets/walsh-partners/img/img-1.jpg", label:"Vacant Property Grant in Ireland?"},
+        {kind:"image", src:"assets/walsh-partners/img/img-2.jpg", label:"Universal Health Coverage Day"},
+        {kind:"image", src:"assets/walsh-partners/img/img-3.jpg", label:"A Fully Bilingual Team (English & Polish)"},
+        {kind:"image", src:"assets/walsh-partners/img/img-4.jpg", label:"Another Heartfelt Thank You"},
+        {kind:"image", src:"assets/walsh-partners/img/img-5.jpg", label:"Ask a Solicitor: Who Inherits the Farm?"},
+        {kind:"image", src:"assets/walsh-partners/img/img-6.jpg", label:"Ask a Solicitor: Planning Refused, Judicial Review?"},
+        {kind:"image", src:"assets/walsh-partners/img/img-7.jpg", label:"Ask a Solicitor: Building on Family Land Without Title"},
+        {kind:"image", src:"assets/walsh-partners/img/img-8.jpg", label:"Ask a Solicitor: Relationship Breakdown"},
+        {kind:"image", src:"assets/walsh-partners/img/img-9.jpg", label:"A Fresh Addition to Midleton (BOXD)"},
+        {kind:"image", src:"assets/walsh-partners/img/img-10.jpg", label:"Buying Property? Avoid These Pitfalls"},
+        {kind:"image", src:"assets/walsh-partners/img/img-11.jpg", label:"Client Review: John"},
+        {kind:"image", src:"assets/walsh-partners/img/img-12.jpg", label:"Every Case Deserves Precision"},
+        {kind:"image", src:"assets/walsh-partners/img/img-13.jpg", label:"Injured Due to Breach of Duty?"},
+        {kind:"image", src:"assets/walsh-partners/img/img-14.jpg", label:"International Migrants Day"},
+        {kind:"image", src:"assets/walsh-partners/img/img-15.jpg", label:"Investing in the Community: Midleton FC"},
+        {kind:"image", src:"assets/walsh-partners/img/img-16.jpg", label:"Irish Examiner: My Job Is Changing"},
+        {kind:"image", src:"assets/walsh-partners/img/img-17.jpg", label:"Legal Lingo: Negligence"},
+        {kind:"image", src:"assets/walsh-partners/img/img-18.jpg", label:"Have Questions About Negligence?"},
+        {kind:"image", src:"assets/walsh-partners/img/img-19.jpg", label:"Meet Deirdre Rafferty"},
+        {kind:"image", src:"assets/walsh-partners/img/img-20.jpg", label:"Clear, Practical, Legal Advice"},
+        {kind:"image", src:"assets/walsh-partners/img/img-21.jpg", label:"Why Choose Walsh & Partners?"},
+        {kind:"image", src:"assets/walsh-partners/img/img-22.jpg", label:"Slip, Trip or Fall?"},
+        {kind:"image", src:"assets/walsh-partners/img/img-23.jpg", label:"Solar on Farmland"},
+        {kind:"image", src:"assets/walsh-partners/img/img-24.jpg", label:"We Set the Wrongs Right"},
+        {kind:"image", src:"assets/walsh-partners/img/img-25.jpg", label:"Why Negligence Matters in Personal Injury Law"},
+        {kind:"image", src:"assets/walsh-partners/img/img-26.jpg", label:"Women's Aid Community Walk"},
+        {kind:"image", src:"assets/walsh-partners/img/img-27.jpg", label:"Your Trusted Legal Partner"}
+      ]},
+      {key:"videos", label:"Videos", items:[
+        {kind:"video", poster:"assets/walsh-partners/posters/video-1.jpg", src:"assets/walsh-partners/videos/video-1.mp4", label:"Ask a Solicitor: Relationship Breakdown"},
+        {kind:"video", poster:"assets/walsh-partners/posters/video-2.jpg", src:"assets/walsh-partners/videos/video-2.mp4", label:"Birth Injury Concerns? We Can Help"},
+        {kind:"video", poster:"assets/walsh-partners/posters/video-3.jpg", src:"assets/walsh-partners/videos/video-3.mp4", label:"BOXD Story: A Fresh Addition to Midleton"},
+        {kind:"video", poster:"assets/walsh-partners/posters/video-4.jpg", src:"assets/walsh-partners/videos/video-4.mp4", label:"Client Testimonial: Angela"},
+        {kind:"video", poster:"assets/walsh-partners/posters/video-5.jpg", src:"assets/walsh-partners/videos/video-5.mp4", label:"One Call Can Make All the Difference"},
+        {kind:"video", poster:"assets/walsh-partners/posters/video-6.jpg", src:"assets/walsh-partners/videos/video-6.mp4", label:"Road Accident Claims: How Long Do I Have?"},
+        {kind:"video", poster:"assets/walsh-partners/posters/video-7.jpg", src:"assets/walsh-partners/videos/video-7.mp4", label:"Personal Injury Solicitors, Cork & Midleton"},
+        {kind:"video", poster:"assets/walsh-partners/posters/video-8.jpg", src:"assets/walsh-partners/videos/video-8.mp4", label:"Practice Areas: We're In This Together"},
+        {kind:"video", poster:"assets/walsh-partners/posters/video-9.jpg", src:"assets/walsh-partners/videos/video-9.mp4", label:"A Respected Law Firm in Cork and Midleton"},
+        {kind:"video", poster:"assets/walsh-partners/posters/video-10.jpg", src:"assets/walsh-partners/videos/video-10.mp4", label:"We Set the Wrongs Right, One Case at a Time"},
+        {kind:"video", poster:"assets/walsh-partners/posters/video-11.jpg", src:"assets/walsh-partners/videos/video-11.mp4", label:"Your Trusted Legal Partner"}
+      ]},
+      {key:"brochures", label:"Brochures", items:[
+        {kind:"pdf", cover:"assets/walsh-partners/pdf/doc-1_cover.jpg", pdf:"assets/walsh-partners/pdf/doc-1.pdf", label:"Company Brochure (8 pages)"}
+      ]},
+      {key:"branding", label:"Branding & Stationery", items:[
+        {kind:"pdf", cover:"assets/walsh-partners/pdf/doc-2_cover.jpg", pdf:"assets/walsh-partners/pdf/doc-2.pdf", label:"Business Card (2 pages)"},
+        {kind:"pdf", cover:"assets/walsh-partners/pdf/doc-3_cover.jpg", pdf:"assets/walsh-partners/pdf/doc-3.pdf", label:"Letterhead (1 page)"}
+      ]}
+    ],
+    testimonial:{quote:"A rare designer who thinks like a business owner. He rewrote our positioning as he redesigned our site.", name:"Liam Walsh", role:"Partner, Walsh & Partners"},
+    next:"gcse-sciences"
+  },
+  "gcse-sciences": {
+    cat:"Education", tag:"Content + Social", title:"GCSE Sciences",
+    from:"#00D4B8", to:"#5E60FF",
+    summary:"A full content engine for an exam-prep platform — turning dense curriculum into scroll-stopping, revision-ready social content.",
+    meta:[["Client","GCSE Sciences"],["Industry","Education"],["Location","UK"],["Scope","Content, Social, Design"],["Timeline","Ongoing"],["Year","2023–2024"]],
+    heroImage:"https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1600&q=80",
+    overview:"Students don't revise from textbooks anymore — they revise from their feed. I built a repeatable content system that breaks GCSE science topics into fast, visual, quiz-style posts, paired with a consistent template library so the team could keep publishing long after the initial engagement ended.",
+    stats:[["4.2x","Average reach"],["120+","Templates delivered"],["Weekly","Publishing cadence"]],
+    gallery:[
+      "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=900&q=80",
+      "https://images.unsplash.com/photo-1596496181848-3091d4878b24?w=900&q=80",
+      "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=900&q=80",
+      "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=900&q=80",
+      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80",
+      "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=900&q=80"
+    ],
+    videos:[],
+    testimonial:{quote:"Consistent, fast, and always on-brief. Our feed finally looks like it belongs to one company.", name:"Content Lead", role:"GCSE Sciences"},
+    next:"hair-a-la-mode"
+  },
+  "hair-a-la-mode": {
+    cat:"Beauty", tag:"Reels + Print", title:"Hair A La Mode",
+    from:"#F59E0B", to:"#5E60FF",
+    summary:"Salon-floor energy turned into scroll-stopping reels and in-store print — built to fill the chair, not just the feed.",
+    meta:[["Client","Hair A La Mode"],["Industry","Beauty"],["Location","Canada"],["Scope","Video, Print, Social"],["Timeline","4 weeks"],["Year","2023"]],
+    heroImage:"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80",
+    overview:"The salon had incredible stylists and no consistent way to show that off. I set up a lightweight, repeatable filming rig and edit template so the team could capture transformations in-house, then cut them into fast, satisfying before/after reels alongside a refreshed in-store print system.",
+    stats:[["2.8x","Booking rate"],["30+","Reels edited"],["1","In-house filming kit"]],
+    gallery:[
+      "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=900&q=80",
+      "https://images.unsplash.com/photo-1562322140-8baeececf3df?w=900&q=80",
+      "https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=900&q=80",
+      "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=900&q=80",
+      "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=900&q=80",
+      "https://images.unsplash.com/photo-1580618864194-0810bd8caf95?w=900&q=80"
+    ],
+    videos:[],
+    testimonial:{quote:"Bookings went up the same week we started posting the new reels. Simple as that.", name:"Salon Owner", role:"Hair A La Mode"},
+    next:"petvit"
+  },
+  "petvit": {
+    cat:"Pet Care", tag:"Packaging + Ads", title:"Petvit",
+    from:"#00D4B8", to:"#111111",
+    summary:"Retail-ready packaging and launch ads for a pet supplement brand's first product line.",
+    meta:[["Client","Petvit"],["Industry","Pet Care"],["Location","India"],["Scope","Packaging, Ads, Brand"],["Timeline","5 weeks"],["Year","2023"]],
+    heroImage:"https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=1600&q=80",
+    overview:"Petvit was launching into a crowded shelf. I designed a packaging system built to stand out in a photo and hold up in the hand — bold color-coding by product line, clear dosage information, and a mascot mark that carried across every SKU — then built the launch ad set around it.",
+    stats:[["Sold out","Launch batch"],["6","SKUs designed"],["5","Weeks to shelf"]],
+    gallery:[
+      "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=900&q=80",
+      "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=900&q=80",
+      "https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=900&q=80",
+      "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=900&q=80",
+      "https://images.unsplash.com/photo-1601758003122-53c40e686a19?w=900&q=80",
+      "https://images.unsplash.com/photo-1607923432780-8371627a0e75?w=900&q=80"
+    ],
+    videos:[],
+    testimonial:{quote:"Our launch sold out. His packaging system got us into retail before we thought we'd be ready.", name:"Priya Menon", role:"Founder, Petvit"},
+    next:"peanutji"
+  },
+  "peanutji": {
+    cat:"Food", tag:"Brand + Product", title:"Peanutji",
+    from:"#5E60FF", to:"#F59E0B",
+    summary:"A warm, playful brand identity for a peanut-butter startup — from jar label to launch reel.",
+    meta:[["Client","Peanutji"],["Industry","Food & Beverage"],["Location","India"],["Scope","Brand, Packaging, Video"],["Timeline","6 weeks"],["Year","2023"]],
+    heroImage:"https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=1600&q=80",
+    overview:"Peanutji needed a brand that felt as warm and homemade as the product itself, without looking amateur next to national names. I built a friendly, hand-touched visual language — custom lettering, a jar system that reads at a glance, and a launch video shot on a shoestring budget that still looked like a real campaign.",
+    stats:[["+65%","D2C conversion"],["4","Product lines branded"],["1","Launch film"]],
+    gallery:[
+      "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=900&q=80",
+      "https://images.unsplash.com/photo-1541599468348-e96984315921?w=900&q=80",
+      "https://images.unsplash.com/photo-1615486364541-6a5f22aab5c2?w=900&q=80",
+      "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=900&q=80",
+      "https://images.unsplash.com/photo-1585059895524-72359e06133a?w=900&q=80",
+      "https://images.unsplash.com/photo-1591462876828-fa5e97c8f312?w=900&q=80"
+    ],
+    videos:[],
+    testimonial:{quote:"Every jar looks like it was made with care — because the brand behind it was too.", name:"Founder", role:"Peanutji"},
+    next:"maple-leaf"
+  },
+  "maple-leaf": {
+    cat:"Landscaping", tag:"Website UI + Video", title:"Maple Leaf",
+    from:"#111111", to:"#00D4B8",
+    summary:"A new website and seasonal video content for a landscaping company that was winning jobs on reputation alone — and losing them online.",
+    meta:[["Client","Maple Leaf"],["Industry","Landscaping"],["Location","Canada"],["Scope","Website UI, Video, Brand"],["Timeline","7 weeks"],["Year","2024"]],
+    heroImage:"https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1600&q=80",
+    overview:"Maple Leaf's work was excellent; their website didn't show it. I designed and built a new site UI around real project photography and before/after sliders, working directly with developers so nothing was lost in handover, then produced seasonal video content to keep the site and socials fresh year-round.",
+    stats:[["+3x","Quote requests"],["7","Weeks, design to ship"],["4","Seasonal video drops"]],
+    gallery:[
+      "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=900&q=80",
+      "https://images.unsplash.com/photo-1600298881974-6be191ceeda1?w=900&q=80",
+      "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=900&q=80",
+      "https://images.unsplash.com/photo-1592418552497-7db4b5a4b4c1?w=900&q=80",
+      "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900&q=80",
+      "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900&q=80"
+    ],
+    videos:[],
+    testimonial:{quote:"The best creative hire we've made. Website, video, brand — all one person. Zero handover friction.", name:"Jonathan Reid", role:"MD, Maple Leaf"},
+    next:"man-up"
+  },
+  "man-up": {
+    cat:"Men Grooming", tag:"Social + Presentation", title:"Man Up",
+    from:"#5E60FF", to:"#111111",
+    summary:"A confident social presence and an investor-ready pitch deck for a men's grooming brand raising its first round.",
+    meta:[["Client","Man Up"],["Industry","Men's Grooming"],["Location","US"],["Scope","Social, Presentation, Brand"],["Timeline","4 weeks"],["Year","2024"]],
+    heroImage:"https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=80",
+    overview:"Man Up needed two things at once: a social presence that could carry a real launch, and a pitch deck sharp enough to close a room. I built both from the same visual system — dark, confident, product-forward — so the brand looked identical whether it was on a phone screen or a boardroom projector.",
+    stats:[["Raised","Seed round"],["18","Slide investor deck"],["3","Months of social content"]],
+    gallery:[
+      "https://images.unsplash.com/photo-1621607512214-68297480165e?w=900&q=80",
+      "https://images.unsplash.com/photo-1621607512022-6aecc4fed814?w=900&q=80",
+      "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=80",
+      "https://images.unsplash.com/photo-1519415943484-9fa1873496d4?w=900&q=80",
+      "https://images.unsplash.com/photo-1621607512686-9e0b035a68d5?w=900&q=80",
+      "https://images.unsplash.com/photo-1508379801095-e33cbc0f9d24?w=900&q=80"
+    ],
+    videos:[],
+    testimonial:{quote:"He gave us a brand that felt bigger than our stage — and a deck that helped prove it.", name:"Co-founder", role:"Man Up"},
+    next:"medica-iv-drip"
+  },
+
+  /* =====================  NEW PROJECTS  ===================== */
+  "medica-iv-drip": {
+    cat:"Healthcare", tag:"Social + Video", title:"Medica IV Drip",
+    from:"#00D4B8", to:"#111111",
+    summary:"A social and video launch for a new IV therapy service — making a clinical treatment feel approachable, premium and easy to book.",
+    meta:[["Client","Medica IV Drip"],["Industry","Healthcare"],["Location","Ireland"],["Scope","Social, Video, Print"],["Timeline","4 weeks"],["Year","2025"]],
+    heroImage:"assets/medica-iv-drip/hero.jpg",
+    overview:"Medica's IV drip service was new, unfamiliar and easy to misunderstand. I built a content system that explains each drip in plain language — what it is, who it's for, what to expect — wrapped in a fresh, wellness-led look that still sits inside the Medica family. Short educational reels, branded service graphics and in-clinic print all launched together so patients met the same story everywhere.",
+    stats:[["2.4x","Booking enquiries"],["4","Weeks to launch"],["25+","Assets delivered"]],
+    gallery:[
+      "assets/medica-iv-drip/img/img-5.jpg",
+      "assets/medica-iv-drip/img/img-12.jpg",
+      "assets/medica-iv-drip/img/img-16.jpg",
+      "assets/medica-iv-drip/img/img-9.jpg",
+      "assets/medica-iv-drip/img/img-14.jpg",
+      "assets/medica-iv-drip/img/img-18.jpg"
+    ],
+    videos:[
+      {label:"Benefits of Anti-Ageing IV Drip", poster:"assets/medica-iv-drip/posters/video-1.jpg", src:"assets/medica-iv-drip/videos/video-1.mp4"},
+      {label:"Detox Drip - A Reset Button for the Body", poster:"assets/medica-iv-drip/posters/video-2.jpg", src:"assets/medica-iv-drip/videos/video-2.mp4"},
+      {label:"High Dose Vitamin C", poster:"assets/medica-iv-drip/posters/video-11.jpg", src:"assets/medica-iv-drip/videos/video-11.mp4"},
+      {label:"Get rid of that hangover in minutes! Reel", poster:"assets/medica-iv-drip/posters/video-7.jpg", src:"assets/medica-iv-drip/videos/video-7.mp4"}
+    ],
+    categories:[
+      {key:"ads", label:"Ads", items:[
+        {kind:"image", src:"assets/medica-iv-drip/img/img-1.jpg", label:"Benefits of Anti-Ageing IV Drip"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-2.jpg", label:"Benefits of staying hydrated - Hydration IV drip"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-3.jpg", label:"Benefits of Vitamin D Injections"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-4.jpg", label:"Boost Energy with a Vitamin B12 Injection"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-5.jpg", label:"Combat fatigue with NAD+"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-6.jpg", label:"Elevate Your Vitality - IV Drip"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-7.jpg", label:"Feeling Tired - IV pushes can help"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-8.jpg", label:"Feeling Tired IV pushes can help!"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-9.jpg", label:"Fitness IV Drip - Enhance your performance"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-10.jpg", label:"Hydrate fast with hydration IV Drip"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-11.jpg", label:"Myers Cocktail - Product - IV Drip"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-12.jpg", label:"Power up before the holidays - Myers Cocktail"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-13.jpg", label:"Score your recovery - Fitness Drip"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-14.jpg", label:"The Ultimate Immune Guard - High-Dose Vitamin C"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-15.jpg", label:"Turn back the clock with anti-ageing IV Drip - Green"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-16.jpg", label:"Turn Back the Clock, Gently and from Within - Anti-Ageing Drip"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-17.jpg", label:"Your energy boost is one consultation away"},
+        {kind:"image", src:"assets/medica-iv-drip/img/img-18.jpg", label:"Your immune system is your body's natural defence"}
+      ]},
+      {key:"videos", label:"Videos", items:[
+        {kind:"video", poster:"assets/medica-iv-drip/posters/video-1.jpg", src:"assets/medica-iv-drip/videos/video-1.mp4", label:"Benefits of Anti-Ageing IV Drip"},
+        {kind:"video", poster:"assets/medica-iv-drip/posters/video-2.jpg", src:"assets/medica-iv-drip/videos/video-2.mp4", label:"Detox Drip - A Reset Button for the Body"},
+        {kind:"video", poster:"assets/medica-iv-drip/posters/video-3.jpg", src:"assets/medica-iv-drip/videos/video-3.mp4", label:"Elevate Your Vitality - IV Drip"},
+        {kind:"video", poster:"assets/medica-iv-drip/posters/video-4.jpg", src:"assets/medica-iv-drip/videos/video-4.mp4", label:"Experience the ultimate wellness boost"},
+        {kind:"video", poster:"assets/medica-iv-drip/posters/video-5.jpg", src:"assets/medica-iv-drip/videos/video-5.mp4", label:"Feeling Tired - IV pushes can help"},
+        {kind:"video", poster:"assets/medica-iv-drip/posters/video-6.jpg", src:"assets/medica-iv-drip/videos/video-6.mp4", label:"Feeling Tired IV pushes can help!"},
+        {kind:"video", poster:"assets/medica-iv-drip/posters/video-7.jpg", src:"assets/medica-iv-drip/videos/video-7.mp4", label:"Get rid of that hangover in minutes! Reel"},
+        {kind:"video", poster:"assets/medica-iv-drip/posters/video-8.jpg", src:"assets/medica-iv-drip/videos/video-8.mp4", label:"Glutathione IV Push"},
+        {kind:"video", poster:"assets/medica-iv-drip/posters/video-9.jpg", src:"assets/medica-iv-drip/videos/video-9.mp4", label:"Hangover IV Drip - For nausea and hydration"},
+        {kind:"video", poster:"assets/medica-iv-drip/posters/video-10.jpg", src:"assets/medica-iv-drip/videos/video-10.mp4", label:"Happy Skin with Skin Brightening IV Drip"},
+        {kind:"video", poster:"assets/medica-iv-drip/posters/video-11.jpg", src:"assets/medica-iv-drip/videos/video-11.mp4", label:"High Dose Vitamin C"}
+      ]},
+      {key:"brochures", label:"Brochures", items:[
+        {kind:"pdf", cover:"assets/medica-iv-drip/pdf/doc-1_cover.jpg", pdf:"assets/medica-iv-drip/pdf/doc-1.pdf", label:"Medica IV Drip Brochure (21 pages)"}
+      ]}
+    ],
+    testimonial:{quote:"The IV drip launch looked and felt like a flagship service from day one. Bookings followed almost immediately.", name:"Clinic Manager", role:"Medica IV Drip"},
+    next:"health-and-beauty"
+  },
+  "health-and-beauty": {
+    cat:"Wellness", tag:"Brand + Reels", title:"Health and Beauty",
+    from:"#F59E0B", to:"#5E60FF",
+    summary:"A soft, confident brand and reel-first content engine for a wellness and aesthetics clinic — luxury feel, honest tone.",
+    meta:[["Client","Health and Beauty"],["Industry","Wellness & Aesthetics"],["Location","Ireland"],["Scope","Brand, Reels, Social, Print"],["Timeline","5 weeks"],["Year","2025"]],
+    heroImage:"assets/health-and-beauty/hero.jpg",
+    overview:"Health and Beauty offered a wide menu of treatments but had no visual identity tying them together. I created a warm, premium brand — a refined wordmark, a blush-and-gold palette, and an editorial photography style — then turned it into a reel-first content engine: treatment explainers, before/after storytelling and offer posts that clients could keep producing from templates.",
+    stats:[["+58%","Social-led bookings"],["40+","Reels & posts"],["1","Unified brand system"]],
+    gallery:[
+      "assets/health-and-beauty/img/img-6.jpg",
+      "assets/health-and-beauty/img/img-12.jpg",
+      "assets/health-and-beauty/img/img-9.jpg",
+      "assets/health-and-beauty/img/img-17.jpg",
+      "assets/health-and-beauty/img/img-13.jpg",
+      "assets/health-and-beauty/img/img-16.jpg"
+    ],
+    videos:[
+      {label:"The secret to rejuvenated skin - Tiny Needles", poster:"assets/health-and-beauty/posters/video-8.jpg", src:"assets/health-and-beauty/videos/video-8.mp4"},
+      {label:"Microneedling - by SkinPen Reel", poster:"assets/health-and-beauty/posters/video-5.jpg", src:"assets/health-and-beauty/videos/video-5.mp4"},
+      {label:"VITAMIN C & GLUTATHIONE REEL", poster:"assets/health-and-beauty/posters/video-9.jpg", src:"assets/health-and-beauty/videos/video-9.mp4"},
+      {label:"It's always skinpen season", poster:"assets/health-and-beauty/posters/video-3.jpg", src:"assets/health-and-beauty/videos/video-3.mp4"}
+    ],
+    categories:[
+      {key:"ads", label:"Ads", items:[
+        {kind:"image", src:"assets/health-and-beauty/img/img-1.jpg", label:"90% of patient recommend the SkinPen® microneedling treatment to family & friends"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-2.jpg", label:"Are Enlarged Pores Bothering You"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-3.jpg", label:"Are you bothered by Pigmentation"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-4.jpg", label:"Are you bothered of pigmentation - Try SkinPen"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-5.jpg", label:"Are you seeing the first signs of ageing"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-6.jpg", label:"Backed by Science, Loved by Skin"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-7.jpg", label:"Give your skin the reset that it needs - SkinPen"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-8.jpg", label:"Is your skin holiday ready - SkinPen Microneedling"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-9.jpg", label:"Rejuvenate your skin"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-10.jpg", label:"Say Goodbye to fine lines & wrinkles"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-11.jpg", label:"Say goodbye to stubborn acne"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-12.jpg", label:"SkinPen - The only FDA-cleared microneedling device available in the market"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-13.jpg", label:"SkinPen® is safe for all skin tones"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-14.jpg", label:"SkinPen® stimulates your skin's natural ability to heal itself"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-15.jpg", label:"The only microneedling device of its kind to earn FDA clearance first"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-16.jpg", label:"The skin, the routine, the pamper moment"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-17.jpg", label:"Vampire Facial"},
+        {kind:"image", src:"assets/health-and-beauty/img/img-18.jpg", label:"Which one sounds like you"}
+      ]},
+      {key:"videos", label:"Videos", items:[
+        {kind:"video", poster:"assets/health-and-beauty/posters/video-1.jpg", src:"assets/health-and-beauty/videos/video-1.mp4", label:"Glutathione IV Drip reel"},
+        {kind:"video", poster:"assets/health-and-beauty/posters/video-2.jpg", src:"assets/health-and-beauty/videos/video-2.mp4", label:"Improve six major skin problems reel"},
+        {kind:"video", poster:"assets/health-and-beauty/posters/video-3.jpg", src:"assets/health-and-beauty/videos/video-3.mp4", label:"It's always skinpen season"},
+        {kind:"video", poster:"assets/health-and-beauty/posters/video-4.jpg", src:"assets/health-and-beauty/videos/video-4.mp4", label:"IV Drip reel"},
+        {kind:"video", poster:"assets/health-and-beauty/posters/video-5.jpg", src:"assets/health-and-beauty/videos/video-5.mp4", label:"Microneedling - by SkinPen Reel"},
+        {kind:"video", poster:"assets/health-and-beauty/posters/video-6.jpg", src:"assets/health-and-beauty/videos/video-6.mp4", label:"Microneedling - What it can do for you"},
+        {kind:"video", poster:"assets/health-and-beauty/posters/video-7.jpg", src:"assets/health-and-beauty/videos/video-7.mp4", label:"The only microneedling device of its kind to earn FDA clearance first"},
+        {kind:"video", poster:"assets/health-and-beauty/posters/video-8.jpg", src:"assets/health-and-beauty/videos/video-8.mp4", label:"The secret to rejuvenated skin - Tiny Needles"},
+        {kind:"video", poster:"assets/health-and-beauty/posters/video-9.jpg", src:"assets/health-and-beauty/videos/video-9.mp4", label:"VITAMIN C & GLUTATHIONE REEL"},
+        {kind:"video", poster:"assets/health-and-beauty/posters/video-10.jpg", src:"assets/health-and-beauty/videos/video-10.mp4", label:"Vitamins and nutrients are typically administered through IV drip therapy"}
+      ]},
+      {key:"brochures", label:"Brochures", items:[
+        {kind:"pdf", cover:"assets/health-and-beauty/pdf/doc-1_cover.jpg", pdf:"assets/health-and-beauty/pdf/doc-1.pdf", label:"Skin Rejuvenation & Hair Treatments Brochure (8 pages)"}
+      ]}
+    ],
+    testimonial:{quote:"Our brand finally matches the experience we give in the clinic. The reels do the selling for us.", name:"Clinic Owner", role:"Health and Beauty"},
+    next:"cea-architects"
+  },
+  "cea-architects": {
+    cat:"Architecture", tag:"Presentation Design", title:"CEA Architects",
+    from:"#111111", to:"#5E60FF",
+    summary:"A portfolio-first website and client presentation system for an architecture practice — letting the buildings do the talking.",
+    meta:[["Client","CEA Architects"],["Industry","Architecture"],["Location","India"],["Scope","Presentation Design"],["Timeline","6 weeks"],["Year","2025"]],
+    heroImage:"assets/cea-architects/img/img-1.jpg",
+    overview:"CEA's projects were outstanding but scattered across old PDFs and slide decks. I designed a clean, image-led website with a structured project archive, then built a matching presentation template for pitches and client reviews — same grid, same typography, same restraint — so every touchpoint reads as one precise, confident practice.",
+    stats:[["+2.2x","Enquiry rate"],["6","Weeks, design to ship"],["30+","Projects catalogued"]],
+    gallery:[
+      "assets/cea-architects/img/img-1.jpg",
+      "assets/cea-architects/img/img-3.jpg",
+      "assets/cea-architects/img/img-4.jpg",
+      "assets/cea-architects/img/img-5.jpg",
+      "assets/cea-architects/img/img-6.jpg",
+      "assets/cea-architects/img/img-9.jpg"
+    ],
+    videos:[],
+    categories:[
+      {key:"slides", label:"Presentation Slides", items:[
+        {kind:"image", src:"assets/cea-architects/img/img-1.jpg", label:"Slide 1: Cover: EB-5 Program, An Alternative Source of Financing"},
+        {kind:"image", src:"assets/cea-architects/img/img-2.jpg", label:"Slide 2: Major Source of Financing"},
+        {kind:"image", src:"assets/cea-architects/img/img-3.jpg", label:"Slide 3: Commercial Buildings"},
+        {kind:"image", src:"assets/cea-architects/img/img-4.jpg", label:"Slide 4: Hotel Projects"},
+        {kind:"image", src:"assets/cea-architects/img/img-5.jpg", label:"Slide 5: Infrastructure Projects"},
+        {kind:"image", src:"assets/cea-architects/img/img-6.jpg", label:"Slide 6: Residential & Nursing Homes"},
+        {kind:"image", src:"assets/cea-architects/img/img-7.jpg", label:"Slide 7: Key Highlights"},
+        {kind:"image", src:"assets/cea-architects/img/img-8.jpg", label:"Slide 8: Stable Program"},
+        {kind:"image", src:"assets/cea-architects/img/img-9.jpg", label:"Slide 9: Investment Structure"},
+        {kind:"image", src:"assets/cea-architects/img/img-10.jpg", label:"Slide 10: Accelerated Processing"},
+        {kind:"image", src:"assets/cea-architects/img/img-11.jpg", label:"Slide 11: Thank You"}
+      ]},
+      {key:"pdf", label:"Full Presentation", items:[
+        {kind:"pdf", cover:"assets/cea-architects/pdf/doc-1_cover.jpg", pdf:"assets/cea-architects/pdf/doc-1.pdf", label:"EB-5 Program Presentation (11 pages)"}
+      ]}
+    ],
+    testimonial:{quote:"Our work finally has a home that does it justice. Clients now arrive already impressed.", name:"Principal Architect", role:"CEA Architects"},
+    next:"alertline-security"
+  },
+  "alertline-security": {
+    cat:"Security", tag:"Brand + Social + Print", title:"Alertline Security",
+    from:"#5E60FF", to:"#00D4B8",
+    summary:"A trustworthy, modern brand and video set for a security services company — reassuring, sharp and instantly credible.",
+    meta:[["Client","Alertline Security"],["Industry","Security Services"],["Location","India"],["Scope","Brand, Video, Social, Print"],["Timeline","5 weeks"],["Year","2025"]],
+    heroImage:"assets/alertline-security/img/img-6.jpg", heroPos:"left center",
+    overview:"Security is a trust purchase, and Alertline's old look wasn't earning any. I rebuilt the identity around clarity and confidence — a strong mark, a deep-blue-and-signal palette and a no-nonsense type system — then produced explainer videos, social content and service print so prospects saw one consistent, professional company everywhere they looked.",
+    stats:[["+70%","Inbound leads"],["5","Weeks to launch"],["4","Service lines branded"]],
+    gallery:[
+      "assets/alertline-security/img/img-10.jpg",
+      "assets/alertline-security/img/img-12.jpg",
+      "assets/alertline-security/img/img-17.jpg",
+      "assets/alertline-security/img/img-21.jpg",
+      "assets/alertline-security/img/img-20.jpg",
+      "assets/alertline-security/img/img-24.jpg"
+    ],
+    videos:[],
+    categories:[
+      {key:"social", label:"Social Posts", items:[
+        {kind:"image", src:"assets/alertline-security/img/img-10.jpg", label:"Common Home Security Mistakes"},
+        {kind:"image", src:"assets/alertline-security/img/img-11.jpg", label:"Accidents Don't Wait"},
+        {kind:"image", src:"assets/alertline-security/img/img-12.jpg", label:"AI Mobile CCTV Solar Towers"},
+        {kind:"image", src:"assets/alertline-security/img/img-13.jpg", label:"Cameras Don't Prevent Crime — Live Monitoring Does"},
+        {kind:"image", src:"assets/alertline-security/img/img-14.jpg", label:"Alone Doesn't Mean Unsafe"},
+        {kind:"image", src:"assets/alertline-security/img/img-15.jpg", label:"Break-ins Can Be Prevented"},
+        {kind:"image", src:"assets/alertline-security/img/img-16.jpg", label:"CCTV Solutions"},
+        {kind:"image", src:"assets/alertline-security/img/img-17.jpg", label:"CCTV That Never Sleeps"},
+        {kind:"image", src:"assets/alertline-security/img/img-18.jpg", label:"Let AI Stop Theft Before It Starts"},
+        {kind:"image", src:"assets/alertline-security/img/img-19.jpg", label:"Control Who Enters. Always."},
+        {kind:"image", src:"assets/alertline-security/img/img-20.jpg", label:"Intruder Alarm Monitoring"},
+        {kind:"image", src:"assets/alertline-security/img/img-21.jpg", label:"Senior Safety Starts Here"},
+        {kind:"image", src:"assets/alertline-security/img/img-22.jpg", label:"Help Is Just One Press Away"},
+        {kind:"image", src:"assets/alertline-security/img/img-23.jpg", label:"AI Catches Shoplifters"},
+        {kind:"image", src:"assets/alertline-security/img/img-24.jpg", label:"Independence Shouldn't Cost Safety"},
+        {kind:"image", src:"assets/alertline-security/img/img-25.jpg", label:"AI-Powered CCTV"},
+        {kind:"image", src:"assets/alertline-security/img/img-26.jpg", label:"Your Security in Your Pocket"}
+      ]},
+      {key:"blog", label:"Blog Graphics", items:[
+        {kind:"image", src:"assets/alertline-security/img/img-4.jpg", label:"Blog: Benefits of a Home Security System"},
+        {kind:"image", src:"assets/alertline-security/img/img-5.jpg", label:"Blog: Understanding Intruder Alarm Monitoring"},
+        {kind:"image", src:"assets/alertline-security/img/img-6.jpg", label:"Blog: Smart Security Systems Explained"},
+        {kind:"image", src:"assets/alertline-security/img/img-7.jpg", label:"Blog: Event Security Planning"},
+        {kind:"image", src:"assets/alertline-security/img/img-8.jpg", label:"Blog: Personal Alarms for Seniors"},
+        {kind:"image", src:"assets/alertline-security/img/img-9.jpg", label:"Blog: Access Control in Business Security"}
+      ]},
+      {key:"brochures", label:"Brochures", items:[
+        {kind:"pdf", cover:"assets/alertline-security/pdf/doc-1_cover.jpg", pdf:"assets/alertline-security/pdf/doc-1.pdf", label:"Company Brochure (20 pages)"},
+        {kind:"pdf", cover:"assets/alertline-security/pdf/doc-3_cover.jpg", pdf:"assets/alertline-security/pdf/doc-3.pdf", label:"CCTV Towers Brochure (7 pages)"}
+      ]},
+      {key:"presentations", label:"Presentations", items:[
+        {kind:"pdf", cover:"assets/alertline-security/pdf/doc-4_cover.jpg", pdf:"assets/alertline-security/pdf/doc-4.pdf", label:"Pinnacle Presentation (9 pages)"}
+      ]},
+      {key:"branding", label:"Branding & Stationery", items:[
+        {kind:"image", src:"assets/alertline-security/img/img-2.jpg", label:"Alertline Logo"},
+        {kind:"image", src:"assets/alertline-security/img/img-1.jpg", label:"Alertline Letterhead"},
+        {kind:"image", src:"assets/alertline-security/img/img-3.jpg", label:"Training Certificate Design"},
+        {kind:"pdf", cover:"assets/alertline-security/pdf/doc-2_cover.jpg", pdf:"assets/alertline-security/pdf/doc-2.pdf", label:"Business Card (2 pages)"}
+      ]}
+    ],
+    testimonial:{quote:"We went from looking like a local vendor to looking like the obvious professional choice.", name:"Managing Director", role:"Alertline Security"},
+    next:"medica-stem-cells"
+  }
+};
+
+/* ---------------- Icons ---------------- */
+function icon(paths,cls,size){ return `<svg width="${size||18}" height="${size||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide ${cls||''}">${paths}</svg>`; }
+const EXPAND = '<path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path>';
+
+/* ---------------- Resolve project ---------------- */
+const params = new URLSearchParams(window.location.search);
+let slug = params.get('project') || decodeURIComponent(location.hash.slice(1));
+window.addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if(PROJECTS[h] && h !== slug){ location.reload(); } });
+if(!slug || !PROJECTS[slug]) slug = Object.keys(PROJECTS)[0];
+const P = PROJECTS[slug];
+document.title = `${P.title} — Mohammed Shaad Kadri`;
+
+/* ---------------- Render: premium case study ---------------- */
+const ESC = v => String(v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PAD = n => String(n).padStart(2,'0');
+const ORDER = Object.keys(PROJECTS);
+document.body.style.setProperty('--pm-a', (P.to || '#5E60FF') + '40');
+document.body.style.setProperty('--pm-b', (P.from || '#00D4B8') + '30');
+document.getElementById('pmIndex').textContent = `Case ${PAD(ORDER.indexOf(slug)+1)} / ${PAD(ORDER.length)}`;
+document.getElementById('heroTags').innerHTML = `<span class="pm-chip"><i></i>${ESC(P.cat)}</span><span class="pm-chip ghost">${ESC(P.tag)}</span>`;
+const titleWords = P.title.split(/\s+/);
+const heroTitle = document.getElementById('heroTitle');
+heroTitle.innerHTML = titleWords.map((w,i) => `<span class="pm-w"><span class="${i === titleWords.length-1 && titleWords.length > 1 ? 'pm-it' : ''}" style="--i:${i}">${ESC(w)}</span></span>`).join(' ');
+heroTitle.setAttribute('aria-label', P.title);
+document.getElementById('heroSummary').textContent = P.summary;
+document.getElementById('heroMeta').innerHTML = P.meta.map(([k,v]) => `<div><dt>${ESC(k)}</dt><dd>${ESC(v)}</dd></div>`).join('');
+const heroWrap = document.getElementById('heroImageWrap');
+const initials = P.title.split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).map(w => w[0]).join('').slice(0,2).toUpperCase();
+const isLocal = /^assets\//.test(P.heroImage);
+heroWrap.innerHTML = isLocal
+  ? `<img src="${P.heroImage}" alt="${ESC(P.title)}" class="absolute inset-0 w-full h-full object-cover" style="object-position:${P.heroPos||'center'}"/>`
+  : `<div class="absolute inset-0" style="background:linear-gradient(135deg, ${P.from}, ${P.to})"></div>
+     <svg class="cover-rings" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="1200" cy="300" r="520"/><circle cx="1200" cy="300" r="520"/><circle cx="1200" cy="300" r="520"/></svg>
+     <div class="cover-mono" style="font-size:min(42vw,34rem)" aria-hidden="true">${initials}</div>
+     <div class="absolute inset-0 noise"></div>` + (P.heroImage ? `<img src="${P.heroImage}" alt="" class="absolute inset-0 w-full h-full object-cover"/>` : '');
+
+const mq = `<span>${ESC(P.title)}</span><span class="pm-serif">${ESC(P.cat)}</span><span>${ESC(P.tag)}</span><span class="pm-serif">&#10022;</span>`.repeat(4);
+document.getElementById('pmMarquee').innerHTML = mq + mq;
+
+/* brief */
+document.getElementById('overviewText').textContent = P.overview;
+document.getElementById('resultStats').innerHTML = P.stats.map(([n,l]) => `<div class="pm-stat"><b>${ESC(n)}</b><span>${ESC(l)}</span></div>`).join('');
+
+/* gallery */
+if(!P.gallery.length) document.getElementById('gallerySection').classList.add('hidden');
+if(!P.videos.length) document.getElementById('videoSection').classList.add('hidden');
+document.getElementById('galleryGrid').innerHTML = P.gallery.map((src,i) => `
+  <button type="button" data-src="${src}" class="gallery-tile pm-piece js-hover ${/^assets\//.test(src) ? 'contain' : ''}">
+    <span class="pm-idx">${PAD(i+1)}</span>
+    <img src="${src}" alt="${ESC(P.title)} visual ${i+1}" loading="lazy"/>
+    <span class="pm-zoom">${icon(EXPAND,'',16)}</span>
+  </button>`).join('');
+setTimeout(() => { const g = [...document.querySelectorAll('#galleryGrid img')]; let bad = 0; g.forEach(im => { const done = () => { if(++bad === g.length) document.getElementById('gallerySection').classList.add('hidden'); }; if(im.complete && im.naturalWidth === 0) done(); else im.addEventListener('error', done); }); }, 0);
+
+/* motion */
+document.getElementById('videoHeading').innerHTML = `Watch the <em>${ESC(P.title)}</em> edits.`;
+document.getElementById('videoGrid').innerHTML = P.videos.map((v,i) => `
+  <button type="button" data-src="${v.src}" class="video-tile pm-phone js-hover">
+    <img src="${v.poster}" alt="${ESC(v.label)}" loading="lazy"/>
+    <span class="pm-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" stroke="none" style="margin-left:3px"><path d="M8 5v14l11-7z"></path></svg></span>
+    <span class="pm-cap"><small>Reel ${PAD(i+1)}</small><span>${ESC(v.label)}</span></span>
+  </button>`).join('');
+
+/* deliverables */
+const deliverablesSection = document.getElementById('deliverablesSection');
+if(P.categories && P.categories.length){
+  deliverablesSection.classList.remove('hidden');
+  const tabsEl = document.getElementById('deliverableTabs');
+  const gridEl = document.getElementById('deliverableGrid');
+  let activeKey = P.categories[0].key;
+  const PLAY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#111" stroke="none" style="margin-left:3px"><path d="M8 5v14l11-7z"></path></svg>';
+  function deliverableTile(item, k){
+    if(item.kind === 'video') return `<button type="button" data-kind="video" data-src="${item.src}" class="js-hover always" style="--i:${k}"><img src="${item.poster}" alt="${ESC(item.label)}" loading="lazy"/><span class="pm-mini-play">${PLAY}</span><span class="pm-cap2">${ESC(item.label)}</span></button>`;
+    if(item.kind === 'pdf') return `<button type="button" data-kind="pdf" data-src="${item.pdf}" class="js-hover always" style="--i:${k}"><span class="pm-badge">PDF</span><img src="${item.cover}" alt="${ESC(item.label)}" loading="lazy"/><span class="pm-cap2">${ESC(item.label)}</span></button>`;
+    return `<button type="button" data-kind="image" data-src="${item.src}" class="js-hover" style="--i:${k}"><img src="${item.src}" alt="${ESC(item.label)}" loading="lazy"/><span class="pm-cap2">${ESC(item.label)}</span></button>`;
+  }
+  function renderDeliverableTabs(){
+    tabsEl.innerHTML = P.categories.map(cat => `<button type="button" data-key="${cat.key}" class="pm-tab deliverable-tab js-hover ${cat.key === activeKey ? 'is-active' : ''}">${ESC(cat.label)}<sup>${cat.items.length}</sup></button>`).join('');
+    tabsEl.querySelectorAll('.deliverable-tab').forEach(btn => btn.addEventListener('click', () => { activeKey = btn.dataset.key; renderDeliverableTabs(); renderDeliverableGrid(); }));
+  }
+  function renderDeliverableGrid(){
+    const cat = P.categories.find(c => c.key === activeKey);
+    gridEl.innerHTML = cat.items.map((it,k) => deliverableTile(it, Math.min(k, 16))).join('');
+    gridEl.querySelectorAll('button[data-kind]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const kind = btn.dataset.kind, src = btn.dataset.src;
+        if(kind === 'pdf'){ const cov = btn.querySelector('img').getAttribute('src'); openLightbox(`<div style="text-align:center"><img src="${cov}" alt=""><div style="margin-top:16px"><a href="${src}" target="_blank" rel="noopener" style="display:inline-block;background:#fff;color:#000;border-radius:9999px;padding:12px 22px;font-weight:600">Open the full PDF</a></div></div>`); return; }
+        if(kind === 'video'){ openLightbox(`<video src="${src}" controls autoplay playsinline></video>`); return; }
+        openLightbox(`<img src="${src}" alt="">`);
+      });
+    });
+  }
+  renderDeliverableTabs();
+  renderDeliverableGrid();
+}
+
+/* testimonial */
+document.getElementById('testimonialQuote').textContent = `\u201C${P.testimonial.quote}\u201D`;
+document.getElementById('testimonialName').textContent = P.testimonial.name;
+document.getElementById('testimonialRole').textContent = P.testimonial.role;
+
+const CARD_IMG = {"medica-stem-cells": "assets/medica-stem-cells/posters/video-3.jpg", "medica-iv-drip": "assets/cards/medica-iv-drip.jpg", "health-and-beauty": "assets/cards/health-and-beauty.jpg", "walsh-partners": "assets/walsh-partners/img/img-21.jpg", "cea-architects": "assets/cards/cea-architects.jpg", "alertline-security": "assets/alertline-security/img/img-17.jpg", "gcse-sciences": "assets/cards/gcse-sciences.jpg", "hair-a-la-mode": "assets/cards/hair-a-la-mode.jpg", "petvit": "assets/cards/petvit.jpg", "peanutji": "assets/cards/peanutji.jpg", "maple-leaf": "assets/cards/maple-leaf.jpg", "man-up": "assets/cards/man-up.jpg"};
+/* ---------------- Render: more projects (horizontal slider) ---------------- */
+const moreTrack = document.getElementById('moreProjectsTrack');
+if(moreTrack){
+  const order = Object.keys(PROJECTS);
+  const startIdx = order.indexOf(slug);
+  const rotated = order.slice(startIdx + 1).concat(order.slice(0, startIdx + 1)).filter(s => s !== slug);
+  moreTrack.innerHTML = rotated.map(s => {
+    const proj = PROJECTS[s];
+    return `
+      <a href="project-detail.html#${s}" class="tilt js-hover snap-start shrink-0 w-[260px] sm:w-[300px] group rounded-3xl overflow-hidden border border-black/10 hover:border-black transition-colors bg-white">
+        <div class="relative h-40 sm:h-44 overflow-hidden" style="background:linear-gradient(135deg, ${proj.from}, ${proj.to})">
+          <div class="cover-mono" style="font-size:7rem" aria-hidden="true">${proj.title.split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).map(w => w[0]).join('').slice(0,2).toUpperCase()}</div>${(CARD_IMG[s] || proj.heroImage) ? `<img src="${CARD_IMG[s] || proj.heroImage}" alt="${proj.title}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style="object-position:center 30%"/>` : ''}
+          <div class="absolute inset-0 bg-black/10"></div>
+        </div>
+        <div class="p-6">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-neutral-500 font-semibold mb-2">${proj.cat} · ${proj.tag}</p>
+          <div class="flex items-center justify-between gap-3">
+            <div class="font-display font-semibold text-lg tracking-tight">${proj.title}</div>
+            <div class="h-9 w-9 shrink-0 rounded-full bg-black text-white flex items-center justify-center group-hover:bg-[#5E60FF] transition-colors">
+              ${icon(EXPAND, '', 16)}
+            </div>
+          </div>
+        </div>
+      </a>`;
+  }).join('');
+
+  const scrollByCard = (dir) => {
+    const card = moreTrack.querySelector('a');
+    const w = card ? card.getBoundingClientRect().width + 20 : 300;
+    moreTrack.scrollBy({ left: dir * w, behavior: 'smooth' });
+  };
+  const prevBtn = document.getElementById('moreProjectsPrev');
+  const nextBtn = document.getElementById('moreProjectsNext');
+  if(prevBtn) prevBtn.addEventListener('click', () => scrollByCard(-1));
+  if(nextBtn) nextBtn.addEventListener('click', () => scrollByCard(1));
+}
+
+/* ---------------- Lightbox ---------------- */
+const lightbox = document.getElementById('lightbox');
+const lightboxInner = document.getElementById('lightboxInner');
+function openLightbox(html){ lightboxInner.innerHTML = html; lightbox.classList.add('open'); }
+function closeLightbox(){ lightboxInner.innerHTML=''; lightbox.classList.remove('open'); }
+lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeLightbox(); });
+document.querySelectorAll('.gallery-tile').forEach(btn => {
+  btn.addEventListener('click', () => openLightbox(`<img src="${btn.dataset.src}" alt="">`));
+});
+document.querySelectorAll('.video-tile').forEach(btn => {
+  btn.addEventListener('click', () => openLightbox(`<video src="${btn.dataset.src}" controls autoplay playsinline></video>`));
+});
+
+/* ---------------- Behaviour ---------------- */
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 20));
+
+const navToggle = document.getElementById('navToggle');
+const mobileNav = document.getElementById('mobileNav');
+navToggle.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.add('hidden')));
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal, .reveal-scale').forEach(el => io.observe(el));
+
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+window.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+function loop(){ rx += (mx-rx)*0.18; ry += (my-ry)*0.18; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); }
+loop();
+document.addEventListener('mouseover', e => { if(e.target.closest('.js-hover, a, button')) ring.classList.add('hovered'); });
+document.addEventListener('mouseout', e => { if(e.target.closest('.js-hover, a, button')) ring.classList.remove('hovered'); });
+
+const form = document.getElementById('contactForm');
+const toast = document.getElementById('toast');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = form.querySelectorAll('input, textarea'); const val = i => (f[i] && f[i].value || '').trim();
+  const body = `Name: ${val(0)}\nEmail: ${val(1)}\nProject type: ${val(2)}\nBudget: ${val(3)}\n\n${val(4)}`;
+  const a = document.createElement('a'); a.href = `mailto:hello@shaadkadri.com?subject=${encodeURIComponent('New project enquiry — ' + val(0))}&body=${encodeURIComponent(body)}`; a.click();
+  toast.classList.remove('opacity-0'); toast.classList.add('opacity-100');
+  form.reset();
+  setTimeout(() => { toast.classList.remove('opacity-100'); toast.classList.add('opacity-0'); }, 3000);
+});
+</script>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/premium.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* Motion layer — Shaad portfolio */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#5E60FF,#00D4B8);z-index:60;pointer-events:none}
+.page-fade{position:fixed;inset:0;background:#0b0b14;z-index:10000;pointer-events:none;opacity:0;animation:pageIn .6s cubic-bezier(.16,1,.3,1)}
+@keyframes pageIn{from{opacity:1}to{opacity:0}}
+.page-fade.in{animation:none;opacity:1;transition:opacity .3s ease}
+
+/* kinetic type: each letter rises out of a mask */
+.kinetic .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.kinetic .ch{display:inline-block;transform:translateY(110%) rotate(6deg);opacity:0;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s ease;transition-delay:calc(var(--i) * 28ms + var(--d,0ms))}
+.kinetic.go .ch{transform:none;opacity:1}
+
+/* headings: words slide up when they scroll into view */
+.words .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.words .wd>span{display:inline-block;transform:translateY(105%);transition:transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i) * 55ms)}
+.words.go .wd>span{transform:none}
+
+/* drifting colour blobs */
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.15)}66%{transform:translate(-30px,30px) scale(.95)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-70px,-50px) scale(1.2)}}
+.blob-a{animation:drift1 18s ease-in-out infinite}
+.blob-b{animation:drift2 22s ease-in-out infinite}
+
+/* project cards: 3D tilt with a moving shine */
+.tilt{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.16,1,.3,1);will-change:transform}
+.tilt .shine{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 40%);z-index:5}
+.tilt:hover .shine{opacity:1}
+.tilt .lift{transform:translateZ(40px)}
+
+/* typographic covers for projects without photos */
+.cover-mono{position:absolute;right:-.06em;bottom:-.18em;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13rem;line-height:1;color:rgba(255,255,255,.13);letter-spacing:-.06em;transition:transform 1.2s cubic-bezier(.16,1,.3,1);pointer-events:none;user-select:none}
+.group:hover .cover-mono{transform:translate(-14px,-10px) scale(1.04)}
+.cover-rings{position:absolute;inset:0;pointer-events:none;opacity:.35}
+.cover-rings circle{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1;transform-origin:center;animation:ring 9s linear infinite}
+.cover-rings circle:nth-child(2){animation-delay:-3s}.cover-rings circle:nth-child(3){animation-delay:-6s}
+@keyframes ring{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
+
+/* magnetic buttons */
+.magnetic{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+
+/* process line draws as you scroll */
+#processList > div:first-child{transform-origin:top;transform:scaleY(var(--draw,0))}
+
+/* floating hero photo */
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.floaty{animation:floaty 6s ease-in-out infinite}
+
+/* marquee second row runs the other way */
+.marquee-rev{animation-direction:reverse}
+
+@media (prefers-reduced-motion: reduce){
+  .kinetic .ch,.words .wd>span{transform:none!important;opacity:1!important;transition:none!important}
+  .blob-a,.blob-b,.floaty,.cover-rings circle{animation:none!important}
+  .page-fade{display:none}
+  #processList > div:first-child{transform:none}
+  .tilt{transform:none!important}
+}
