@@ -810,6 +810,55 @@ const PROJECTS = {
       ]}
     ],
     testimonial:{quote:"We went from looking like a local vendor to looking like the obvious professional choice.", name:"Managing Director", role:"Alertline Security"},
+    next:"sr-enterprise"
+  },
+  "sr-enterprise": {
+    cat:"Agriculture", tag:"Brochure Design", title:"SR Enterprise",
+    from:"#1E3A20", to:"#8BC34A",
+    summary:"A four-page Gujarati product brochure for Gold Power organic manures, made for farmers and dealers.",
+    meta:[["Client","S.R. Enterprise"],["Industry","Agriculture / Organic Fertiliser"],["Location","Anand, Gujarat"],["Scope","Brochure Design, Print"],["Language","Gujarati"],["Year","2026"]],
+    heroImage:"assets/sr-enterprise/img/hero.jpg",
+    overview:"S.R. Enterprise markets Gold Power organic manures to farmers across Gujarat. I designed a four-page brochure in Gujarati: a farmer-led cover, one spread per product with its composition table, benefits, suitable crops and dosage guide, and a back cover with the brand promise and contact details. Fresh greens, soil and leaf motifs keep it natural and easy to read in the field.",
+    stats:[["4","Page brochure"],["2","Products featured"],["A4","Print format"]],
+    gallery:["assets/sr-enterprise/img/img-1.jpg", "assets/sr-enterprise/img/img-2.jpg", "assets/sr-enterprise/img/img-3.jpg", "assets/sr-enterprise/img/img-4.jpg"],
+    videos:[],
+    categories:[
+      {key:"pages", label:"Brochure Pages", items:[
+        {kind:"image", src:"assets/sr-enterprise/img/img-1.jpg", label:"Page 1: Cover: Gold Power, natural strength for rich farming"},
+        {kind:"image", src:"assets/sr-enterprise/img/img-2.jpg", label:"Page 2: Gold Power 78+ PROM: phosphate-rich organic manure"},
+        {kind:"image", src:"assets/sr-enterprise/img/img-3.jpg", label:"Page 3: Gold Power Organic Manure: premium granulated"},
+        {kind:"image", src:"assets/sr-enterprise/img/img-4.jpg", label:"Page 4: Back cover: tagline and contact details"}
+      ]},
+      {key:"pdf", label:"Full Brochure", items:[
+        {kind:"pdf", cover:"assets/sr-enterprise/pdf/doc-1_cover.jpg", pdf:"assets/sr-enterprise/pdf/doc-1.pdf", label:"Gold Power Brochure (4 pages)"}
+      ]}
+    ],
+    next:"dr-shahnawaz-malik"
+  },
+  "dr-shahnawaz-malik": {
+    cat:"Dental", tag:"Reels + Motion Graphics", title:"Dr Shahnawaz Malik",
+    from:"#10342A", to:"#C9B98F",
+    summary:"An educational teeth-whitening reel for a dentist, with animated captions and clean motion graphics.",
+    meta:[["Client","Dr Shahnawaz Malik"],["Industry","Dental Care"],["Specialties","Root Canals, Veneers, Smile Designing"],["Scope","Video Editing, Motion Graphics"],["Format","Vertical reel (9:16)"],["Year","2026"]],
+    heroImage:"assets/dr-shahnawaz-malik/img/hero.jpg",
+    overview:"A talking-head reel explaining the two ways to whiten teeth: in-office and at-home bleaching. I edited the footage and added a calm green and cream motion system: a dentist title card, animated labels for each method, an overnight-use visual, a 2-3 shades lighter comparison, keyword-highlighted Hinglish captions and an end card that points to the next video.",
+    stats:[["1","Reel"],["27s","Runtime"],["9:16","Vertical format"]],
+    gallery:["assets/dr-shahnawaz-malik/img/img-1.jpg", "assets/dr-shahnawaz-malik/img/img-2.jpg", "assets/dr-shahnawaz-malik/img/img-3.jpg", "assets/dr-shahnawaz-malik/img/img-4.jpg", "assets/dr-shahnawaz-malik/img/img-5.jpg"],
+    videos:[
+      {label:"Teeth Whitening: In-Office vs At-Home Bleaching", poster:"assets/dr-shahnawaz-malik/posters/video-1.jpg", src:"assets/dr-shahnawaz-malik/videos/video-1.mp4"}
+    ],
+    categories:[
+      {key:"videos", label:"Videos", items:[
+        {kind:"video", poster:"assets/dr-shahnawaz-malik/posters/video-1.jpg", src:"assets/dr-shahnawaz-malik/videos/video-1.mp4", label:"Teeth Whitening: In-Office vs At-Home Bleaching"}
+      ]},
+      {key:"frames", label:"Motion Frames", items:[
+        {kind:"image", src:"assets/dr-shahnawaz-malik/img/img-1.jpg", label:"Title card: Meet your dentist"},
+        {kind:"image", src:"assets/dr-shahnawaz-malik/img/img-2.jpg", label:"At-Home Bleaching graphic"},
+        {kind:"image", src:"assets/dr-shahnawaz-malik/img/img-3.jpg", label:"Overnight Use graphic"},
+        {kind:"image", src:"assets/dr-shahnawaz-malik/img/img-4.jpg", label:"2-3 Shades Lighter graphic"},
+        {kind:"image", src:"assets/dr-shahnawaz-malik/img/img-5.jpg", label:"End card: Next video"}
+      ]}
+    ],
     next:"medica-stem-cells"
   }
 };
@@ -911,11 +960,13 @@ if(P.categories && P.categories.length){
 }
 
 /* testimonial */
+if(P.testimonial){
 document.getElementById('testimonialQuote').textContent = `\u201C${P.testimonial.quote}\u201D`;
 document.getElementById('testimonialName').textContent = P.testimonial.name;
 document.getElementById('testimonialRole').textContent = P.testimonial.role;
+} else { document.querySelector('.pm-quote')?.classList.add('hidden'); }
 
-const CARD_IMG = {"medica-stem-cells": "assets/medica-stem-cells/posters/video-3.jpg", "medica-iv-drip": "assets/cards/medica-iv-drip.jpg", "health-and-beauty": "assets/cards/health-and-beauty.jpg", "walsh-partners": "assets/walsh-partners/img/img-21.jpg", "cea-architects": "assets/cards/cea-architects.jpg", "alertline-security": "assets/alertline-security/img/img-17.jpg", "gcse-sciences": "assets/cards/gcse-sciences.jpg", "hair-a-la-mode": "assets/cards/hair-a-la-mode.jpg", "petvit": "assets/cards/petvit.jpg", "peanutji": "assets/cards/peanutji.jpg", "maple-leaf": "assets/cards/maple-leaf.jpg", "man-up": "assets/cards/man-up.jpg"};
+const CARD_IMG = {"medica-stem-cells": "assets/medica-stem-cells/posters/video-3.jpg", "medica-iv-drip": "assets/cards/medica-iv-drip.jpg", "health-and-beauty": "assets/cards/health-and-beauty.jpg", "walsh-partners": "assets/walsh-partners/img/img-21.jpg", "cea-architects": "assets/cards/cea-architects.jpg", "alertline-security": "assets/alertline-security/img/img-17.jpg", "gcse-sciences": "assets/cards/gcse-sciences.jpg", "hair-a-la-mode": "assets/cards/hair-a-la-mode.jpg", "petvit": "assets/cards/petvit.jpg", "peanutji": "assets/cards/peanutji.jpg", "maple-leaf": "assets/cards/maple-leaf.jpg", "man-up": "assets/cards/man-up.jpg", "sr-enterprise": "assets/cards/sr-enterprise.jpg", "dr-shahnawaz-malik": "assets/cards/dr-shahnawaz-malik.jpg"};
 /* ---------------- Render: more projects (horizontal slider) ---------------- */
 const moreTrack = document.getElementById('moreProjectsTrack');
 if(moreTrack){
